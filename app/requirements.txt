@@ -1,0 +1,2 @@
+# Python wrapper for libVLC (uses the installed VLC 3.0.x for decoding).
+python-vlc==3.0.21203

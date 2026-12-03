@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<env:Envelope xmlns:env="http://www.w3.org/2003/05/soap-envelope" xmlns:tds="http://www.onvif.org/ver10/device/wsdl" xmlns:trt="http://www.onvif.org/ver10/media/wsdl" xmlns:tt="http://www.onvif.org/ver10/schema" xmlns:ter="http://www.onvif.org/ver10/error">
+<env:Body>
+<tds:GetDeviceInformationResponse>
+<tds:Manufacturer>CP PLUS</tds:Manufacturer><tds:Model>CP-E31Q</tds:Model><tds:FirmwareVersion>V1.0.0.20240101</tds:FirmwareVersion>
+<tds:SerialNumber>TESTSERIAL0001</tds:SerialNumber><tds:HardwareId>E31Q</tds:HardwareId>
+</tds:GetDeviceInformationResponse>
+</env:Body>
+</env:Envelope>

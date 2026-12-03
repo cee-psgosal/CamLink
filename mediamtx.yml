@@ -1,0 +1,64 @@
+# MediaMTX relay: RTSP from the cameras -> WebRTC for the dashboard (+ RTSP re-stream for view.ps1).
+# Camera paths (cam1_main, cam1_sub, cam2_…) are NOT defined here: the CamLink server resolves each
+# camera's RTSP URL via ONVIF at runtime and registers the paths through the control API.
+# Everything that serves clients listens on 127.0.0.1 only; the dashboard reaches WebRTC through
+# the CamLink server (same origin).
+
+logLevel: info
+
+# Larger UDP receive buffer (OS default is small): main-stream keyframes arrive as bursts of
+# hundreds of RTP packets and overflow it, which shows up as "RTP packets lost".
+udpReadBufferSize: 8388608
+
+# Control API: used by the CamLink server only.
+api: yes
+apiAddress: 127.0.0.1:9997
+
+# Not used — off (MediaMTX 1.21 enables several of these by default).
+metrics: no
+pprof: no
+playback: no
+rtmp: no
+srt: no
+hls: no
+moq: no
+
+# RTSP re-stream for view.ps1 / VLC: rtsp://127.0.0.1:8554/cam1_main
+rtsp: yes
+rtspAddress: 127.0.0.1:8554
+rtspTransports: [tcp]
+
+# WebRTC: signalling (WHEP) on localhost; media over UDP/TCP 8189.
+webrtc: yes
+webrtcAddress: 127.0.0.1:8889
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: yes
+webrtcAdditionalHosts: []
+webrtcICEServers2: []
+
+authMethod: internal
+authInternalUsers:
+  # Watching is allowed (all serving ports are local-only). Nobody may publish.
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: read
+  # Control API only from this PC.
+  - user: any
+    pass:
+    ips: ['127.0.0.1', '::1']
+    permissions:
+      - action: api
+
+pathDefaults:
+  # These cameras stall on RTSP-over-TCP but stream fine over UDP (and omit server_port).
+  # The CamLink server sets these per path from RTSP_TRANSPORT; these are only the defaults.
+  rtspTransport: udp
+  rtspAnyPort: yes
+  # On-demand pulling is set per camera path by the server; MediaMTX rejects it here
+  # ("'sourceOnDemand' is useless when source is 'publisher'").
+
+paths:
+  all_others:
